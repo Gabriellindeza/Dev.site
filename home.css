@@ -1,0 +1,46 @@
+.imagem1{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.imagem1 :hover{
+    animation: skewMove 5s ease;
+}
+
+  @keyframes skewMove {
+    0%   { transform: skew(0deg, 0deg); }
+    25%  { transform: skew(10deg, 5deg); }
+    50%  { transform: skew(-10deg, -5deg); }
+    75%  { transform: skew(8deg, -8deg); }
+    100% { transform: skew(0deg, 0deg); }
+  }
+
+.welcome{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: large;
+    font-family: "Quicksand", sans-serif ;
+}
+
+.h2{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: smaller;
+    border-radius: 0px;
+    overflow: hidden;
+    box-shadow: 0 8px 50px rgba(0,0,0,0.35);
+    font-family: "Quicksand", sans-serif ;
+}
+
+.copyright{
+  display:flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Quicksand", sans-serif ;
+  position: fixed;
+  top: 95%;
+  left: 47%;
+}

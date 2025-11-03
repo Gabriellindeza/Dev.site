@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>DevSite</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="imagem1">
+        <img src="Gabriel.Lab.png" alt="Imagem" style="width: 500px; height: 50;">
+    </div>
+
+    <div class="h2">
+        <h2>
+            Share With Programming 💻 [Beta Version]
+        </h2>
+    </div>
+
+    <div class="welcome">
+    <h2>
+        Login
+    </h2>
+    </div>
+
+          <div class="welcome">
+        <h1>
+            Welcome To Dev.site!
+        </h1>
+    </div>
+</body>
+<footer>
+      <div class="login-container" id="login">
+    <h2>Login</h2>
+    <input type="text" id="usuarioLogin" placeholder="User">
+    <input type="password" id="senhaLogin" placeholder="Password">
+    <button onclick="fazerLogin()">Enter</button>
+    <p class="mensagem" id="msgLogin"></p>
+    <p class="link" onclick="mostrarCadastro()">Create New Account</p>
+  </div>
+
+  <div class="container" id="cadastro" style="display: none;">
+    <h2>Create New Account</h2>
+    <input type="text" id="usuarioCadastro" placeholder="New user">
+    <input type="password" id="senhaCadastro" placeholder="New password">
+    <button onclick="criarConta()">Sign in!</button>
+    <p class="mensagem" id="msgCadastro"></p>
+    <p class="link" onclick="mostrarLogin()">Go back to login</p>
+  </div>
+
+  <script>
+    function mostrarCadastro() {
+      document.getElementById('login').style.display = 'none';
+      document.getElementById('cadastro').style.display = 'block';
+    }
+
+    function mostrarLogin() {
+      document.getElementById('cadastro').style.display = 'none';
+      document.getElementById('login').style.display = 'block';
+    }
+
+    function criarConta() {
+      const usuario = document.getElementById('usuarioCadastro').value;
+      const senha = document.getElementById('senhaCadastro').value;
+      const msg = document.getElementById('msgCadastro');
+
+      if (usuario && senha) {
+        localStorage.setItem('usuario', usuario);
+        localStorage.setItem('senha', senha);
+        msg.style.color = 'green';
+        msg.textContent = '✅ Account created with success!';
+        setTimeout(mostrarLogin, 1500);
+      } else {
+        msg.style.color = 'red';
+        msg.textContent = '❌ Not enough info!';
+      }
+    }
+
+    function fazerLogin() {
+      const usuario = document.getElementById('usuarioLogin').value;
+      const senha = document.getElementById('senhaLogin').value;
+      const msg = document.getElementById('msgLogin');
+
+      const usuarioSalvo = localStorage.getItem('usuario');
+      const senhaSalva = localStorage.getItem('senha');
+
+      if (usuario === usuarioSalvo && senha === senhaSalva) {
+        msg.style.color = 'green';
+        msg.textContent = '✅ Welcome back, fellow programmer!';
+        setTimeout(() => {
+          window.location.href = 'home.html';
+        }, 1500);
+      } else {
+        msg.style.color = 'red';
+        msg.textContent = '❌ User or password incorrect!';
+      }
+    }
+  </script>
+</footer>
+<div class="copyright">
+  <h4>
+    ©2025 Dev.site
+  </h4>
+</div>
+</html>
